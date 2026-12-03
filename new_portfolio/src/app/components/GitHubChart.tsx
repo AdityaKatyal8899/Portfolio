@@ -42,6 +42,23 @@ export default function GitHubChart() {
   const [selectedYear, setSelectedYear] = useState<string>("lastYear");
   const [totalContributions, setTotalContributions] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const updateTheme = () => {
+      setIsDark(document.documentElement.classList.contains("theme-dark"));
+    };
+    const frame = requestAnimationFrame(updateTheme);
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -166,9 +183,9 @@ export default function GitHubChart() {
 
   if (!mounted || loading) {
     return (
-      <div className="github-chart-section" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", margin: "0 auto 40px auto", padding: "40px", backgroundColor: "#ffffff", border: "2px solid #000000", borderRadius: "6px", boxShadow: "3px 3px 0px #000000", minHeight: "280px" }}>
+      <div className="github-chart-section" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", margin: "0 auto 40px auto", padding: "40px", backgroundColor: "var(--surface)", color: "var(--text)", border: "2px solid var(--border)", borderRadius: "6px", boxShadow: "3px 3px 0px var(--shadow)", minHeight: "280px" }}>
         <h3 style={{ fontSize: "1.2rem", fontWeight: 800, marginBottom: "20px", textTransform: "uppercase", letterSpacing: "0.5px" }}>GitHub Contributions</h3>
-        <div style={{ color: "#64748b", fontSize: "0.95rem" }}>Loading contributions...</div>
+        <div style={{ color: "var(--text-muted)", fontSize: "0.95rem" }}>Loading contributions...</div>
       </div>
     );
   }
@@ -179,7 +196,7 @@ export default function GitHubChart() {
     : `${totalContributions?.toLocaleString()} contributions in ${selectedYear}`;
 
   return (
-    <div className="github-chart-section" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", margin: "0 auto 40px auto", padding: "40px", backgroundColor: "#ffffff", border: "2px solid #000000", borderRadius: "6px", boxShadow: "3px 3px 0px #000000" }}>
+    <div className="github-chart-section" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: "100%", margin: "0 auto 40px auto", padding: "40px", backgroundColor: "var(--surface)", color: "var(--text)", border: "2px solid var(--border)", borderRadius: "6px", boxShadow: "3px 3px 0px var(--shadow)" }}>
       <h3 style={{ fontSize: "1.2rem", fontWeight: 800, marginBottom: "20px", textTransform: "uppercase", letterSpacing: "0.5px" }}>GitHub Contributions</h3>
       
       {/* Neubrutalist Year Switcher */}
@@ -190,14 +207,14 @@ export default function GitHubChart() {
             padding: "6px 12px",
             fontSize: "0.8rem",
             fontWeight: 700,
-            backgroundColor: selectedYear === "lastYear" ? "#000000" : "#ffffff",
-            color: selectedYear === "lastYear" ? "#ffffff" : "#000000",
-            border: "2px solid #000000",
+            backgroundColor: selectedYear === "lastYear" ? "var(--accent)" : "var(--surface)",
+            color: selectedYear === "lastYear" ? "var(--accent-contrast)" : "var(--text)",
+            border: "2px solid var(--border)",
             borderRadius: "4px",
-            boxShadow: selectedYear === "lastYear" ? "none" : "2px 2px 0px #000000",
+            boxShadow: selectedYear === "lastYear" ? "none" : "2px 2px 0px var(--shadow)",
             cursor: "pointer",
             transform: selectedYear === "lastYear" ? "translate(1px, 1px)" : "none",
-            transition: "all 0.1s ease",
+            transition: "transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 150ms ease, color 150ms ease",
             outline: "none"
           }}
         >
@@ -211,14 +228,14 @@ export default function GitHubChart() {
               padding: "6px 12px",
               fontSize: "0.8rem",
               fontWeight: 700,
-              backgroundColor: selectedYear === year ? "#000000" : "#ffffff",
-              color: selectedYear === year ? "#ffffff" : "#000000",
-              border: "2px solid #000000",
+              backgroundColor: selectedYear === year ? "var(--accent)" : "var(--surface)",
+              color: selectedYear === year ? "var(--accent-contrast)" : "var(--text)",
+              border: "2px solid var(--border)",
               borderRadius: "4px",
-              boxShadow: selectedYear === year ? "none" : "2px 2px 0px #000000",
+              boxShadow: selectedYear === year ? "none" : "2px 2px 0px var(--shadow)",
               cursor: "pointer",
               transform: selectedYear === year ? "translate(1px, 1px)" : "none",
-              transition: "all 0.1s ease",
+              transition: "transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 150ms ease, color 150ms ease",
               outline: "none"
             }}
           >
@@ -232,34 +249,34 @@ export default function GitHubChart() {
           <ActivityCalendar
             data={calendarData}
             theme={{
-              light: ['#ebedf0', '#77b0e9ff', '#2581ddff', '#0c64b5ff', '#0c559aff'],
-              dark: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
+              light: ['#ebedf0', '#93c5fd', '#3b82f6', '#1d4ed8', '#1e3a8a'],
+              dark: ['#1e2530', '#1e3a8a', '#1d4ed8', '#3b82f6', '#60a5fa'],
             }}
             labels={{
               totalCount: labelTotalText,
             }}
             blockSize={blockSize}
             blockMargin={5}
-            colorScheme="light"
+            colorScheme={isDark ? "dark" : "light"}
           />
         ) : (
-          <div style={{ color: "#64748b", fontSize: "0.95rem", padding: "20px", textAlign: "center" }}>
-            Unable to load contributions grid. Please check your connection or view directly on <a href="https://github.com/AdityaKatyal8899" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", color: "#3f8efc" }}>GitHub</a>.
+          <div style={{ color: "var(--text-muted)", fontSize: "0.95rem", padding: "20px", textAlign: "center" }}>
+            Unable to load contributions grid. Please check your connection or view directly on <a href="https://github.com/AdityaKatyal8899" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", color: "var(--accent)" }}>GitHub</a>.
           </div>
         )}
       </div>
 
       {latestActivity && (
-        <div style={{ marginTop: "30px", width: "100%", borderTop: "2px dashed #e2e8f0", paddingTop: "20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "0.9rem", fontWeight: 700, color: "#1e3d59" }}>
-            <span style={{ display: "inline-block", width: "8px", height: "8px", backgroundColor: "#22c55e", borderRadius: "50%", animation: "pulse 1.5s infinite" }}></span>
+        <div style={{ marginTop: "30px", width: "100%", borderTop: "2px dashed var(--divider)", paddingTop: "20px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "0.9rem", fontWeight: 700, color: "var(--text)" }}>
+            <span style={{ display: "inline-block", width: "8px", height: "8px", backgroundColor: "var(--mint)", borderRadius: "50%", animation: "pulse 1.5s infinite" }}></span>
             Live Activity
           </div>
-          <p style={{ margin: "4px 0", fontSize: "0.95rem", lineHeight: "1.5", textAlign: "center", color: "#334155" }}>
-            Pushed <strong>{latestActivity.commitCount} {latestActivity.commitCount === 1 ? "commit" : "commits"}</strong> to <a href={`https://github.com/AdityaKatyal8899/${latestActivity.repoName}`} target="_blank" rel="noopener noreferrer" style={{ color: "#1e3d59", fontWeight: 700, textDecoration: "underline" }}>{latestActivity.repoName}</a> <span style={{ color: "#64748b" }}>({latestActivity.relativeTime})</span>
+          <p style={{ margin: "4px 0", fontSize: "0.95rem", lineHeight: "1.5", textAlign: "center", color: "var(--text-muted)" }}>
+            Pushed <strong style={{ color: "var(--text)" }}>{latestActivity.commitCount} {latestActivity.commitCount === 1 ? "commit" : "commits"}</strong> to <a href={`https://github.com/AdityaKatyal8899/${latestActivity.repoName}`} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", fontWeight: 700, textDecoration: "underline" }}>{latestActivity.repoName}</a> <span>({latestActivity.relativeTime})</span>
           </p>
-          <div style={{ fontSize: "0.85rem", color: "#64748b", fontFamily: "monospace", backgroundColor: "#f8fafc", padding: "6px 12px", borderRadius: "4px", border: "1px solid #e2e8f0", maxWidth: "90%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            "{latestActivity.latestCommitMessage}"
+          <div style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontFamily: "monospace", backgroundColor: "var(--surface-muted)", padding: "6px 12px", borderRadius: "4px", border: "1px solid var(--divider)", maxWidth: "90%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            &quot;{latestActivity.latestCommitMessage}&quot;
           </div>
           
           <style jsx global>{`

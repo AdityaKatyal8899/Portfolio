@@ -1,61 +1,76 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { getTechIcon } from "../components/techIcons";
+
+interface SkillGroup {
+  id: string;
+  category: string;
+  summary: string;
+  items: string[];
+}
+
+const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "backend",
+    category: "Backend & APIs",
+    summary: "Designing fast APIs, concurrency control, and reliable data pipelines.",
+    items: ["Python", "FastAPI", "SQL", "MongoDB", "WebSockets", "Concurrency Control"],
+  },
+  {
+    id: "infra",
+    category: "Systems & Infra",
+    summary: "Containerized workflows, async task queues, and cloud edge deployments.",
+    items: ["Docker", "Redis", "Celery", "AWS EC2", "AWS S3", "CloudFront", "Lambda"],
+  },
+  {
+    id: "media-ai",
+    category: "Media & AI",
+    summary: "Streaming pipelines, metadata extraction, and model orchestration.",
+    items: [
+      "FFmpeg",
+      "ffprobe",
+      "OpenCV",
+      "Gemini API",
+      "PyTorch",
+      "Hugging Face",
+      "Antigravity",
+      "Codex",
+    ],
+  },
+  {
+    id: "frontend",
+    category: "Frontend & Tooling",
+    summary: "Interactive interfaces, developer CLIs, and responsive UI motion.",
+    items: ["Next.js", "React", "TypeScript", "JavaScript", "Motion", "CLI Tooling"],
+  },
+];
 
 export default function SkillsPage() {
-  const [skillsAnimated, setSkillsAnimated] = useState(false);
-
-  const skillsData = [
-    { name: "Python", percent: 70 },
-    { name: "JavaScript", percent: 65 },
-    { name: "FastAPI", percent: 80 },
-    { name: "Next.js", percent: 80 },
-    { name: "OpenCV", percent: 65 },
-    { name: "ffmpeg", percent: 75 },
-    { name: "MONGODB", percent: 80 },
-    { name: "SQL", percent: 78 },
-    { name: "Docker", percent: 75 },
-    { name: "AWS- (EC2, S3, Cloudfront, Lambda)", percent: 80 },
-  ];
-
-  useEffect(() => {
-    // Scroll reveal observer
-    const reveals = document.querySelectorAll(".reveal");
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-          } else {
-            entry.target.classList.remove("show");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    reveals.forEach((el) => revealObserver.observe(el));
-
-    // Trigger skills bar animation on mount
-    setSkillsAnimated(true);
-
-    return () => revealObserver.disconnect();
-  }, []);
-
   return (
     <div className="page-container">
       <section className="skills reveal show" id="skills">
         <h2 className="section-title">Skills</h2>
-        <div className="skills-bars" id="skills-bars">
-          {skillsData.map((skill) => (
-            <div key={skill.name} className="skills-bar">
-              <div className="skills-bar-label">{skill.name}</div>
-              <div className="skills-bar-track">
-                <div
-                  className="skills-bar-fill"
-                  style={{ width: skillsAnimated ? `${skill.percent}%` : "0%" }}
-                ></div>
+
+        <div className="skills-bento-grid">
+          {SKILL_GROUPS.map((group) => (
+            <article key={group.id} className="skills-bento-card">
+              <div className="skills-bento-header">
+                <span className="skills-category-stamp">{group.category}</span>
               </div>
-            </div>
+              <p className="skills-bento-summary">{group.summary}</p>
+              <div className="skills-pill-list">
+                {group.items.map((label) => {
+                  const Icon = getTechIcon(label);
+                  return (
+                    <span key={label} className="skills-pill">
+                      <Icon size={14} className="skills-pill-icon" aria-hidden="true" />
+                      <span>{label}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            </article>
           ))}
         </div>
       </section>

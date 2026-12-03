@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
-import KeyboardNav from "./components/KeyboardNav";
 import Navbar from "./components/Navbar";
 import DocPageNavigation from "./components/DocPageNavigation";
+import PageTransition from "./components/PageTransition";
+import ResumeModal from "./components/ResumeModal";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -40,7 +40,7 @@ export default function RootLayout({
         <Navbar />
         
         <main className="main-content">
-          {children}
+          <PageTransition>{children}</PageTransition>
           <DocPageNavigation />
         </main>
         
@@ -52,7 +52,7 @@ export default function RootLayout({
           </div>
         </footer>
 
-        <KeyboardNav />
+        <ResumeModal />
       </body>
     </html>
   );

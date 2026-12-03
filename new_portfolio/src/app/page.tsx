@@ -1,32 +1,63 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
-import ProjectCard from "./components/ProjectCard";
+import ProjectPreviewList, { PreviewProjectItem } from "./components/ProjectPreviewList";
 import GitHubChart from "./components/GitHubChart";
+import HeroTerminal from "./components/HeroTerminal";
+import AboutSnapshotCard from "./components/AboutSnapshotCard";
+import ParticleReveal from "./components/ParticleReveal";
+
+const FEATURED_PROJECTS: PreviewProjectItem[] = [
+  {
+    id: "cowatch",
+    name: "CoWatch",
+    year: "2026",
+    shortDescription:
+      "Real-time watch-party synchronization engine using WebSockets, drift correction, and an optimized HLS streaming pipeline.",
+    image: "/images/project3.png",
+    techStack: ["FastAPI", "Next.js", "Docker", "Redis", "HLS", "AWS"],
+    externalLink: "https://cowatch-theta.vercel.app/",
+    githubLink: "https://github.com/AdityaKatyal8899/CoWatch-Dev-env",
+    internalLink: "/projects#cowatch",
+    status: { type: "live", label: "Live" },
+  },
+  {
+    id: "seatlock",
+    name: "SeatLock",
+    year: "2026",
+    shortDescription:
+      "Concurrency-safe resource allocation package for Python with atomic booking, cancellation, and timeout semantics.",
+    image: "/images/pack1.png",
+    techStack: ["Python", "Concurrency", "Locking Patterns", "PyPI"],
+    externalLink: "https://pypi.org/project/seatlock/",
+    githubLink: "https://github.com/AdityaKatyal8899/Packages/tree/main/Allocation-Package",
+    internalLink: "/open-source#seatlock",
+    status: { type: "live", label: "PyPI Package" },
+  },
+];
 
 export default function HomePage() {
   useEffect(() => {
     const timer = setTimeout(() => {
       window.dispatchEvent(new CustomEvent("heroAnimationComplete"));
-    }, 500);
+    }, 420);
     return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    // Scroll reveal observer
-    const reveals = document.querySelectorAll(".reveal");
+    // Scroll reveal observer (fires once per section so content never vanishes on scroll-back)
+    const reveals = document.querySelectorAll(".reveal:not(.show)");
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("show");
-          } else {
-            entry.target.classList.remove("show");
+            revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
     reveals.forEach((el) => revealObserver.observe(el));
     return () => revealObserver.disconnect();
@@ -36,44 +67,64 @@ export default function HomePage() {
     <div className="home-container">
       {/* 🚀 Hero Section */}
       <section className="intro reveal show">
-        <h1 className="hero-heading">Hi, I'm Aditya — Full-Stack Developer & Backend Engineer</h1>
-        <p className="hero-subtitle">Building intelligent and aesthetic experiences with code.</p>
+        <ParticleReveal trigger="mount" duration={0.58} style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <h1 className="hero-heading">Hi, I'm Aditya — Full-Stack Developer & Backend Engineer</h1>
+          <p className="hero-subtitle">Building intelligent and aesthetic experiences with code.</p>
+        </ParticleReveal>
       </section>
 
-      <div className="section-divider reveal show"></div>
+      <div className="section-divider reveal"></div>
 
-      {/* 👤 About Summary */}
-      <section className="about reveal show" id="about-summary">
-        <div className="about-inner">
+      {/* 👤 About Summary (2-Column Bento) */}
+      <section className="about reveal" id="about-summary">
+        <ParticleReveal trigger="scroll" duration={0.52} className="about-inner">
           <h2 className="section-title">About Me</h2>
-          <p className="about-text">
-            I'm Aditya Katyal — a passionate Full Stack Developer and AI enthusiast who loves building practical, elegant, and fast applications.
-            I focus on crafting immersive user experiences with solid backend logic, blending creativity with system design precision.
-          </p>
-          <p className="about-text">
-            My engineering journey revolves around exploring AI integrations, system intelligence, and efficient automation.
-            I build highly responsive systems, media pipelines, and full-stack solutions to solve real-world problems.
-          </p>
-          <div style={{ marginTop: "24px" }}>
-            <Link href="/about" className="nav-links a" style={{ display: "inline-block", textDecoration: "none", color: "#000", border: "2px solid #000", padding: "8px 16px", borderRadius: "6px", fontWeight: "700", boxShadow: "2px 2px 0px #000" }}>
-              Read My Full Story &rarr;
-            </Link>
+
+          <div className="about-bento-grid">
+            <div className="about-bento-bio">
+              <p className="about-text">
+                I'm Aditya Katyal — a passionate Full Stack Developer and AI enthusiast who loves building practical, elegant, and fast applications.
+                I focus on crafting immersive user experiences with solid backend logic, blending creativity with system design precision.
+              </p>
+              <p className="about-text">
+                My engineering journey revolves around exploring AI integrations, system intelligence, and efficient automation.
+                I build highly responsive systems, media pipelines, and full-stack solutions to solve real-world problems.
+              </p>
+              <div className="about-bento-cta">
+                <Link href="/about" className="neubrutal-btn">
+                  Read My Full Story <span className="btn-arrow">&rarr;</span>
+                </Link>
+              </div>
+            </div>
+
+            <AboutSnapshotCard />
           </div>
-        </div>
+        </ParticleReveal>
       </section>
 
-      <div className="section-divider reveal show"></div>
+      <div className="section-divider reveal"></div>
 
       {/* 📊 GitHub Contributions Chart */}
-      <section className="reveal show" style={{ display: "flex", justifyContent: "center", width: "100%", maxWidth: "900px", margin: "0 auto 30px auto" }}>
-        <GitHubChart />
+      <section className="reveal" style={{ display: "flex", justifyContent: "center", width: "100%", maxWidth: "900px", margin: "0 auto 30px auto" }}>
+        <ParticleReveal trigger="scroll" duration={0.52} style={{ width: "100%" }}>
+          <GitHubChart />
+        </ParticleReveal>
       </section>
 
-      <div className="section-divider reveal show"></div>
+      <div className="section-divider reveal"></div>
+
+      {/* 💻 Interactive Command Prompt */}
+      <section className="reveal" style={{ display: "flex", justifyContent: "center", width: "100%", maxWidth: "900px", margin: "0 auto 30px auto" }}>
+        <ParticleReveal trigger="scroll" duration={0.72} style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+          <HeroTerminal />
+        </ParticleReveal>
+      </section>
+
+      <div className="section-divider reveal"></div>
 
       {/* 🎓 Education */}
-      <section className="about reveal show" id="education-summary">
-        <div className="about-inner">
+      <section className="about reveal" id="education-summary">
+        <ParticleReveal trigger="scroll" duration={0.52} className="about-inner">
           <h3 className="subsection-title">Education</h3>
           <ul className="education-list" style={{ textAlign: "left", listStyle: "none", padding: 0 }}>
             <li className="education-item">
@@ -97,44 +148,29 @@ export default function HomePage() {
               <div className="edu-year">2021 - 2023</div>
             </li>
           </ul>
-        </div>
+        </ParticleReveal>
       </section>
 
-      <div className="section-divider reveal show"></div>
+      <div className="section-divider reveal"></div>
 
       {/* 🏆 Featured Projects previews */}
-      <section className="projects reveal show" id="featured-projects">
-        <div className="about-inner">
+      <section className="projects reveal" id="featured-projects">
+        <ParticleReveal trigger="scroll" duration={0.52} className="about-inner">
           <h2 className="section-title">Featured Work</h2>
-          
-          <div className="featured-grid">
-            <ProjectCard
-              name="CoWatch"
-              description="A real-time watch-party synchronization engine utilizing WebSockets and drift-correction algorithms. Integrates an optimized HLS streaming pipeline for sub-second synchronization under load."
-              techStack={["FastAPI", "Next.js", "Docker", "Redis", "HLS", "AWS"]}
-              externalLink="https://cowatch-theta.vercel.app/"
-              githubLink="https://github.com/AdityaKatyal8899/CoWatch-Dev-env"
-              internalLink="/projects#cowatch"
-              status={{ type: "live", label: "Live" }}
-            />
 
-            <ProjectCard
-              name="SeatLock"
-              description="A concurrency-safe resource allocation package for Python applications. Implements atomic booking, automatic cancellation, and timeout semantics to prevent race conditions."
-              techStack={["Python", "Concurrency", "Locking Patterns", "PyPI"]}
-              externalLink="https://pypi.org/project/seatlock/"
-              githubLink="https://github.com/AdityaKatyal8899/Packages/tree/main/Allocation-Package"
-              internalLink="/open-source#seatlock"
-              status={{ type: "live", label: "PyPI Package" }}
-            />
-          </div>
+          <ProjectPreviewList
+            items={FEATURED_PROJECTS}
+            mode="navigate"
+            yearBadge="2026"
+            ariaLabel="Featured Work List"
+          />
 
           <div style={{ marginTop: "35px" }}>
-            <Link href="/projects" className="nav-links a" style={{ display: "inline-block", textDecoration: "none", color: "#000", border: "2px solid #000", padding: "8px 20px", borderRadius: "6px", fontWeight: "700", boxShadow: "2px 2px 0px #000" }}>
-              View All Projects &rarr;
+            <Link href="/projects" className="neubrutal-btn">
+              View All Projects <span className="btn-arrow">&rarr;</span>
             </Link>
           </div>
-        </div>
+        </ParticleReveal>
       </section>
 
       {/* <div className="section-divider reveal show"></div> */}

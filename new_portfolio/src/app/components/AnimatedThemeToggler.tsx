@@ -13,9 +13,20 @@ export type TransitionVariant =
   | "rectangle"
   | "star";
 
+const SHAPE_SEQUENCE: TransitionVariant[] = [
+  "circle",
+  "star",
+  "hexagon",
+  "diamond",
+  "triangle",
+  "square",
+];
+
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
   duration?: number;
   variant?: TransitionVariant;
+  /** Cycle through built-in View Transition shapes on each toggle. */
+  cycleShapes?: boolean;
   /** When true, the transition expands from the viewport center instead of the button center. */
   fromCenter?: boolean;
   /**
@@ -132,13 +143,15 @@ function getThemeTransitionClipPaths(
 export function AnimatedThemeToggler({
   className,
   duration = 400,
-  variant = "circle",
+  variant,
+  cycleShapes = true,
   fromCenter = false,
   theme,
   onThemeChange,
   ...props
 }: AnimatedThemeTogglerProps) {
-  const shape = variant;
+  const [shapeIndex, setShapeIndex] = useState(0);
+  const shape = variant ?? (cycleShapes ? SHAPE_SEQUENCE[shapeIndex] : "circle");
   const isControlled = theme !== undefined;
   const [internalIsDark, setInternalIsDark] = useState(false);
   const isDark = isControlled ? theme === "dark" : internalIsDark;
@@ -234,6 +247,10 @@ export function AnimatedThemeToggler({
       cleanup();
     }
 
+    if (!variant && cycleShapes) {
+      setShapeIndex((prev) => (prev + 1) % SHAPE_SEQUENCE.length);
+    }
+
     const ready = transition?.ready;
     if (ready && typeof ready.then === "function") {
       ready.then(() => {
@@ -250,7 +267,7 @@ export function AnimatedThemeToggler({
         );
       });
     }
-  }, [shape, fromCenter, duration, isDark, isControlled, onThemeChange]);
+  }, [shape, variant, cycleShapes, fromCenter, duration, isDark, isControlled, onThemeChange]);
 
   // Bind custom window event listener so T key in KeyboardNav can trigger this transition
   useEffect(() => {
@@ -267,14 +284,16 @@ export function AnimatedThemeToggler({
       type="button"
       ref={buttonRef}
       onClick={toggleTheme}
+      title={`Toggle theme (${shape} transition)`}
       className={`theme-toggler-btn ${className || ""}`}
       style={{
         width: "38px",
         height: "38px",
-        backgroundColor: "#ffffff",
-        border: "2px solid #000000",
+        backgroundColor: "var(--surface)",
+        color: "var(--text)",
+        border: "2px solid var(--border)",
         borderRadius: "6px",
-        boxShadow: "2px 2px 0px #000000",
+        boxShadow: "2px 2px 0px var(--shadow)",
         cursor: "pointer",
         display: "flex",
         alignItems: "center",
@@ -297,7 +316,7 @@ export function AnimatedThemeToggler({
             transition: "all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
           }}
           strokeWidth={2}
-          color="#000000"
+          color="currentColor"
         />
         <Moon
           style={{
@@ -309,7 +328,7 @@ export function AnimatedThemeToggler({
             transition: "all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
           }}
           strokeWidth={2}
-          color="#000000"
+          color="currentColor"
         />
       </div>
       <span className="sr-only">Toggle theme</span>

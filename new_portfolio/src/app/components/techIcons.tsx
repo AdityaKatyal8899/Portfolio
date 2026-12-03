@@ -1,0 +1,103 @@
+import React from "react";
+import type { IconType } from "react-icons";
+import {
+  SiPython,
+  SiFastapi,
+  SiPostgresql,
+  SiMongodb,
+  SiSocketdotio,
+  SiDocker,
+  SiRedis,
+  SiCelery,
+  SiFfmpeg,
+  SiOpencv,
+  SiGooglegemini,
+  SiPytorch,
+  SiHuggingface,
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiFramer,
+  SiSupabase,
+  SiTailwindcss,
+  SiFlask,
+  SiNodedotjs,
+  SiCloudinary,
+  SiVercel,
+  SiPypi,
+  SiYaml,
+  SiCss,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa6";
+import {
+  Lock,
+  Film,
+  Terminal,
+  Sparkles,
+  Bot,
+  Cpu,
+  Clock,
+  ScanFace,
+  Code2,
+} from "lucide-react";
+
+export type TechIconComponent =
+  | IconType
+  | React.ComponentType<{ size?: number; className?: string }>;
+
+const TECH_ICON_MAP: Record<string, TechIconComponent> = {
+  python: SiPython,
+  fastapi: SiFastapi,
+  sql: SiPostgresql,
+  postgresql: SiPostgresql,
+  mongodb: SiMongodb,
+  websockets: SiSocketdotio,
+  "concurrency": Lock,
+  "concurrency control": Lock,
+  "locking patterns": Lock,
+  threading: Cpu,
+  docker: SiDocker,
+  redis: SiRedis,
+  celery: SiCelery,
+  aws: FaAws,
+  "aws ec2": FaAws,
+  "aws s3": FaAws,
+  cloudfront: FaAws,
+  lambda: FaAws,
+  ffmpeg: SiFfmpeg,
+  ffprobe: Film,
+  hls: Film,
+  "media processing": Film,
+  opencv: SiOpencv,
+  "gemini api": SiGooglegemini,
+  pytorch: SiPytorch,
+  "hugging face": SiHuggingface,
+  antigravity: Sparkles,
+  codex: Bot,
+  "next.js": SiNextdotjs,
+  react: SiReact,
+  typescript: SiTypescript,
+  javascript: SiJavascript,
+  motion: SiFramer,
+  cli: Terminal,
+  "cli tooling": Terminal,
+  yaml: SiYaml,
+  supabase: SiSupabase,
+  tailwindcss: SiTailwindcss,
+  flask: SiFlask,
+  "node.js": SiNodedotjs,
+  cloudinary: SiCloudinary,
+  vercel: SiVercel,
+  pypi: SiPypi,
+  css: SiCss,
+  "face recognition": ScanFace,
+  dlib: ScanFace,
+  "astrology domain logic": Sparkles,
+  "expiring lifos": Clock,
+};
+
+/** Returns a monochrome icon component for a given technology label. */
+export function getTechIcon(label: string): TechIconComponent {
+  return TECH_ICON_MAP[label.trim().toLowerCase()] ?? Code2;
+}

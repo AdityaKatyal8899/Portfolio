@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
-const dbName = process.env.DB_NAME || "UpVoteBase";
-const collectionName = "votes";
+const dbName = process.env.DB_NAME || "High5s";
+const collectionName = process.env.COLLECTION_NAME || "fives";
 const discordWebhook = process.env.DISCORD_WEBHOOK_URL;
 
 let cachedClient: MongoClient | null = null;

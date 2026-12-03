@@ -3,25 +3,48 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  Home,
+  User,
+  FolderKanban,
+  Archive,
+  Code2,
+  Cpu,
+  Mail,
+  ChevronRight,
+} from "lucide-react";
 import { AnimatedThemeToggler } from "./AnimatedThemeToggler";
+
+const NAV_ITEMS = [
+  { href: "/", label: "Home", Icon: Home },
+  { href: "/about", label: "About", Icon: User },
+  { href: "/projects", label: "Projects", Icon: FolderKanban },
+  { href: "/past-projects", label: "Past Projects", Icon: Archive },
+  { href: "/open-source", label: "Open Source", Icon: Code2 },
+  { href: "/skills", label: "Skills", Icon: Cpu },
+  { href: "/contact", label: "Contact", Icon: Mail },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [heroFinished, setHeroFinished] = useState(pathname !== "/");
 
   useEffect(() => {
-    // If not on the homepage, show immediately
     if (pathname !== "/") {
-      setHeroFinished(true);
-      return;
+      const frame = requestAnimationFrame(() => setHeroFinished(true));
+      return () => cancelAnimationFrame(frame);
     }
 
-    // Otherwise, start as hidden and listen for completion event
-    setHeroFinished(false);
+    const frame = requestAnimationFrame(() => setHeroFinished(false));
     const handleComplete = () => setHeroFinished(true);
     window.addEventListener("heroAnimationComplete", handleComplete);
-    return () => window.removeEventListener("heroAnimationComplete", handleComplete);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("heroAnimationComplete", handleComplete);
+    };
   }, [pathname]);
 
   const toggleMenu = () => {
@@ -34,38 +57,92 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
-      <nav className="nav-container" style={{ justifyContent: "flex-end", alignItems: "center", gap: "16px" }}>
-        
-        {/* Theme Toggler */}
-        <div className={heroFinished ? "show-nav" : "hide-nav"} style={{ display: "flex", alignItems: "center" }}>
-          <AnimatedThemeToggler />
+      {/* Desktop Floating Light Neubrutalist Pill Navbar */}
+      <nav
+        className={`desktop-nav-pill ${heroFinished ? "show-nav" : "hide-nav"}`}
+        aria-label="Primary Navigation"
+      >
+        <div className="desktop-nav-links">
+          {NAV_ITEMS.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`desktop-nav-link ${isActive ? "active" : ""}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="desktop-nav-active-pill"
+                    className="desktop-nav-active-bg"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                  />
+                )}
+                <span className="desktop-nav-label">{item.label}</span>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Hamburger Button for Mobile */}
+        <div className="desktop-nav-divider" aria-hidden="true" />
+
+        <AnimatedThemeToggler className="desktop-theme-toggler" />
+      </nav>
+
+      {/* Mobile Collapsible Icon Pill Sidebar */}
+      <div
+        className={`mobile-sidebar-dock ${isOpen ? "open" : ""} ${heroFinished ? "show-nav" : "hide-nav"}`}
+      >
+        <nav className="mobile-sidebar-pill" aria-label="Mobile Navigation">
+          <div className="mobile-sidebar-links">
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href;
+              const Icon = item.Icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={`mobile-sidebar-link ${isActive ? "active" : ""}`}
+                  aria-label={item.label}
+                  title={item.label}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobile-nav-active-pill"
+                      className="mobile-sidebar-active-bg"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 32 }
+                      }
+                    />
+                  )}
+                  <Icon size={17} strokeWidth={2.2} className="mobile-sidebar-icon" />
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="mobile-sidebar-divider" aria-hidden="true" />
+
+          <AnimatedThemeToggler className="mobile-theme-toggler" />
+        </nav>
+
         <button
-          className={`hamburger-btn ${isOpen ? "active" : ""} ${heroFinished ? "show-nav" : "hide-nav"}`}
+          type="button"
+          className="mobile-sidebar-toggle"
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={isOpen ? "Collapse navigation" : "Expand navigation"}
           aria-expanded={isOpen}
         >
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
+          <ChevronRight size={16} strokeWidth={2.5} className="mobile-sidebar-arrow" />
         </button>
-
-        {/* Menu Links */}
-        <div className={`nav-links-wrapper ${isOpen ? "open" : ""}`}>
-          <div className="nav-links">
-            <Link href="/" onClick={closeMenu}>Home</Link>
-            <Link href="/about" onClick={closeMenu}>About</Link>
-            <Link href="/projects" onClick={closeMenu}>Projects</Link>
-            <Link href="/past-projects" onClick={closeMenu}>Past Projects</Link>
-            <Link href="/open-source" onClick={closeMenu}>Open Source</Link>
-            <Link href="/skills" onClick={closeMenu}>Skills</Link>
-            <Link href="/contact" onClick={closeMenu}>Contact</Link>
-          </div>
-        </div>
-      </nav>
+      </div>
     </header>
   );
 }
