@@ -270,7 +270,7 @@ section:last-of-type {
   position: relative;
   overflow: hidden;
   width: 100%;
-  min-height: 72vh;
+  min-height: calc(100svh - 32px);
   display: flex;
   flex-direction: column;
   justify-content: center;
