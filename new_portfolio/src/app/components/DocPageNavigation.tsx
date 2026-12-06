@@ -16,6 +16,7 @@ const PAGES: PageData[] = [
   { path: "/past-projects", title: "Past Projects" },
   { path: "/open-source", title: "Open Source" },
   { path: "/skills", title: "Skills" },
+  { path: "/touching-grass", title: "Touching Grass" },
   { path: "/contact", title: "Contact" }
 ];
 

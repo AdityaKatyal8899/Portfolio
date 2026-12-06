@@ -11,6 +11,7 @@ import {
   Archive,
   Code2,
   Cpu,
+  Gamepad2,
   Mail,
   ChevronRight,
 } from "lucide-react";
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { href: "/past-projects", label: "Past Projects", Icon: Archive },
   { href: "/open-source", label: "Open Source", Icon: Code2 },
   { href: "/skills", label: "Skills", Icon: Cpu },
+  { href: "/touching-grass", label: "Touching Grass", Icon: Gamepad2 },
   { href: "/contact", label: "Contact", Icon: Mail },
 ];
 

@@ -7,6 +7,7 @@ import GitHubChart from "./components/GitHubChart";
 import HeroTerminal from "./components/HeroTerminal";
 import AboutSnapshotCard from "./components/AboutSnapshotCard";
 import ParticleReveal from "./components/ParticleReveal";
+import { openResumeModal } from "./components/ResumeModal";
 
 const FEATURED_PROJECTS: PreviewProjectItem[] = [
   {
@@ -70,6 +71,14 @@ export default function HomePage() {
         <ParticleReveal trigger="mount" duration={0.58} style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
           <h1 className="hero-heading">Hi, I'm Aditya — Full-Stack Developer & Backend Engineer</h1>
           <p className="hero-subtitle">Building intelligent and aesthetic experiences with code.</p>
+          <div className="hero-actions">
+            <a href="#featured-projects" className="neubrutal-btn">
+              Explore Work <span className="btn-arrow">&darr;</span>
+            </a>
+            <button type="button" onClick={openResumeModal} className="neubrutal-btn secondary">
+              View Resume
+            </button>
+          </div>
         </ParticleReveal>
       </section>
 

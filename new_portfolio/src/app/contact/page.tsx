@@ -204,6 +204,35 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
+
+          <div className="tooltip-container x-twitter">
+            <div className="tooltip">
+              <div className="profile">
+                <div className="user">
+                  <div className="img"><i className="fa-brands fa-x-twitter"></i></div>
+                  <div className="details">
+                    <div className="title-line"><i className="fa-brands fa-x-twitter profile-icon"></i><div className="name">X</div></div>
+                    <div className="username">@AdityaKatyal__</div>
+                  </div>
+                </div>
+                <div className="about">Thoughts &amp; Updates</div>
+              </div>
+            </div>
+            <div className="text">
+              <a className="icon" href="https://x.com/AdityaKatyal__" target="_blank" rel="noopener noreferrer">
+                <div className="layer">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span className="xSVG">
+                    <i className="fa-brands fa-x-twitter svgIcon"></i>
+                  </span>
+                </div>
+                <div className="text">X</div>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
