@@ -106,7 +106,7 @@ export default function AboutSnapshotCard() {
       <dl className="snapshot-stats">
         <div className="snapshot-stat-row">
           <dt>Building</dt>
-          <dd>DOCK &amp; media pipelines</dd>
+          <dd>VONEER &amp; DOCK</dd>
         </div>
         <div className="snapshot-stat-row">
           <dt>Open Source</dt>
