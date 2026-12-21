@@ -14,7 +14,7 @@ const PAST_PROJECTS: PreviewProjectItem[] = [
     techStack: ["FastAPI", "Next.js", "PostgreSQL", "Astrology Domain Logic"],
     externalLink: "https://kundli-web-app.vercel.app/",
     githubLink: "https://github.com/AdityaKatyal8899/Kundli-WebApp",
-    status: { type: "live", label: "Live" },
+    status: { type: "archived", label: "Archived" },
     expandedContent: {
       whatIsIt:
         "Kundli-WebApp is a mathematical calculations and astrology charting tool. It processes geographical coordinates and birth details to output astronomical positions, horoscopes, and chart matchings with high precision.",
@@ -32,12 +32,30 @@ const PAST_PROJECTS: PreviewProjectItem[] = [
     techStack: ["React", "Flask", "Cloudinary", "Expiring LIFOs"],
     externalLink: "https://tempshare-ten.vercel.app/",
     githubLink: "https://github.com/AdityaKatyal8899/temp-front",
-    status: { type: "live", label: "Live" },
+    status: { type: "archived", label: "Archived" },
     expandedContent: {
       whatIsIt:
         "Temp Share is an ephemeral storage service letting users upload documents and receive time-bound ownership access codes. Files are automatically expunged from the server and CDN when the expiration time expires.",
       whyBuildIt:
         "I built this to explore storage lifecycle policies and secure resource access tokens. I wanted to build a simple utility that guarantees automatic cleanups of temporary resources without manual cron script monitoring.",
+    },
+  },
+  {
+    id: "omaju",
+    name: "Omaju",
+    year: "2025",
+    shortDescription:
+      "A microservice-based AI orchestration hub facilitating text chat, VQA, and speech conversations.",
+    image: "/images/project1.png",
+    techStack: ["Next.js", "Flask", "Node.js", "MongoDB", "Gemini API", "Hugging Face", "PyTorch"],
+    externalLink: "https://omaju-onboarding.vercel.app/",
+    githubLink: "https://github.com/AdityaKatyal8899/Omaju",
+    status: { type: "live", label: "Live" },
+    expandedContent: {
+      whatIsIt:
+        "Omaju is an AI service orchestrator linking speech conversion, Visual Question Answering (VQA), and canvas generation interfaces. It manages multiple sub-services that communicate asynchronously to process user media inputs.",
+      whyBuildIt:
+        "I wanted to understand microservices architecture, specifically how to decouple CPU-heavy image generation models from frontend client requests. It served as a learning pipeline for API gateways and task queues.",
     },
   },
   {

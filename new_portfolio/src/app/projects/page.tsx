@@ -5,6 +5,24 @@ import ProjectPreviewList, { PreviewProjectItem } from "../components/ProjectPre
 
 const PROJECTS: PreviewProjectItem[] = [
   {
+    id: "voneer",
+    name: "VONEER",
+    year: "2026",
+    shortDescription:
+      "Zero-retention video processing workbench that transcodes to HLS and delivers straight to your own storage.",
+    image: "/images/voneer-home.jpg",
+    techStack: ["FastAPI", "Next.js", "Python", "Celery", "Docker", "MongoDB", "AWS S3", "HLS"],
+    externalLink: "https://voneer.vercel.app",
+    githubLink: "https://github.com/AdityaKatyal8899/Voneer",
+    status: { type: "live", label: "Live" },
+    expandedContent: {
+      whatIsIt:
+        "VONEER is a zero-retention video processing workbench. It ingests media, transcodes it into adaptive HLS streams via Celery workers, and delivers the output directly to your own object storage without retaining your files.",
+      whyBuildIt:
+        "I built VONEER to separate heavy video transcoding from long-term media hosting—giving developers a fast, ephemeral HLS pipeline without storage lock-in.",
+    },
+  },
+  {
     id: "cowatch",
     name: "CoWatch",
     year: "2026",
@@ -54,24 +72,6 @@ const PROJECTS: PreviewProjectItem[] = [
         "KatyalStore acts as a self-hosted App Store repository for Android packages. It provides download logs, package version tracking, and simple descriptions for Android utilities I build.",
       whyBuildIt:
         "I built KatyalStore to simplify how I share APK releases. Rather than distributing raw files via cloud links, I wanted a central, readable dashboard where users could explore version logs and download package binaries securely.",
-    },
-  },
-  {
-    id: "omaju",
-    name: "Omaju",
-    year: "2025",
-    shortDescription:
-      "A microservice-based AI orchestration hub facilitating text chat, VQA, and speech conversations.",
-    image: "/images/project1.png",
-    techStack: ["Next.js", "Flask", "Node.js", "MongoDB", "Gemini API", "Hugging Face", "PyTorch"],
-    externalLink: "https://omaju-onboarding.vercel.app/",
-    githubLink: "https://github.com/AdityaKatyal8899/Omaju",
-    status: { type: "live", label: "Live" },
-    expandedContent: {
-      whatIsIt:
-        "Omaju is an AI service orchestrator linking speech conversion, Visual Question Answering (VQA), and canvas generation interfaces. It manages multiple sub-services that communicate asynchronously to process user media inputs.",
-      whyBuildIt:
-        "I wanted to understand microservices architecture, specifically how to decouple CPU-heavy image generation models from frontend client requests. It served as a learning pipeline for API gateways and task queues.",
     },
   },
 ];

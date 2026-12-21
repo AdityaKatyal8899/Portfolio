@@ -59,8 +59,10 @@ export default function ProjectPreviewList({
   const shouldReduceMotion = useReducedMotion();
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [dismissedId, setDismissedId] = useState<string | null>(null);
   const [canHover, setCanHover] = useState(false);
   const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+  const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const mouseX = useMotionValue(-999);
   const mouseY = useMotionValue(-999);
@@ -94,17 +96,21 @@ export default function ProjectPreviewList({
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
-      const offsetX = 22;
-      const offsetY = -120;
+      const offsetX = 24;
+      const offsetY = -110;
 
-      // Flip left if near right edge so the Polaroid never clips
+      // Flip left if near right edge so the Polaroid + left close button never clip
       const preferredX =
         clientX + offsetX + CARD_WIDTH > vw - 16
-          ? clientX - CARD_WIDTH - 22
+          ? clientX - CARD_WIDTH - 24
           : clientX + offsetX;
 
-      const clampedX = Math.min(Math.max(16, preferredX), vw - CARD_WIDTH - 16);
-      const clampedY = Math.min(Math.max(16, clientY + offsetY), vh - CARD_HEIGHT_ESTIMATE - 16);
+      const clampedX = Math.min(Math.max(46, preferredX), vw - CARD_WIDTH - 16);
+      // Keep below the floating top navbar (88px) and above bottom edge
+      const clampedY = Math.min(
+        Math.max(88, clientY + offsetY),
+        vh - CARD_HEIGHT_ESTIMATE - 16
+      );
 
       mouseX.set(clampedX);
       mouseY.set(clampedY);
@@ -112,19 +118,35 @@ export default function ProjectPreviewList({
     [canHover, mouseX, mouseY]
   );
 
+  const clearLeaveTimer = () => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+  };
+
   const handleRowEnter = (index: number, e: React.MouseEvent<HTMLDivElement>) => {
     if (!canHover) return;
+    clearLeaveTimer();
+    const item = items[index];
+    if (dismissedId && item?.id !== dismissedId) {
+      setDismissedId(null);
+    }
     updatePointerPosition(e.clientX, e.clientY);
     setHoveredIndex(index);
   };
 
-  const handleRowMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleRowMove = () => {
     if (!canHover) return;
-    updatePointerPosition(e.clientX, e.clientY);
+    clearLeaveTimer();
   };
 
   const handleListLeave = () => {
-    setHoveredIndex(null);
+    clearLeaveTimer();
+    leaveTimerRef.current = setTimeout(() => {
+      setHoveredIndex(null);
+      setDismissedId(null);
+    }, 90);
   };
 
   const handleRowClick = (item: PreviewProjectItem) => {
@@ -149,7 +171,13 @@ export default function ProjectPreviewList({
     e.stopPropagation();
   };
 
-  const activeItem = hoveredIndex !== null ? items[hoveredIndex] : null;
+  const hoveredItem = hoveredIndex !== null ? items[hoveredIndex] : null;
+  const isHoveredExpanded =
+    mode === "accordion" && hoveredItem !== null && expandedId === hoveredItem.id;
+  const activeItem =
+    hoveredItem && hoveredItem.id !== dismissedId && !isHoveredExpanded
+      ? hoveredItem
+      : null;
   const baseTilt = hoveredIndex !== null ? (hoveredIndex % 2 === 0 ? -2.2 : 2.2) : 0;
 
   const polaroidOverlay =
@@ -160,7 +188,6 @@ export default function ProjectPreviewList({
               <motion.div
                 key="polaroid-preview-overlay"
                 className="polaroid-preview-shell"
-                aria-hidden="true"
                 style={{
                   x: shouldReduceMotion ? mouseX : smoothX,
                   y: shouldReduceMotion ? mouseY : smoothY,
@@ -188,7 +215,21 @@ export default function ProjectPreviewList({
                   className="polaroid-preview-card"
                   animate={{ rotate: shouldReduceMotion ? 0 : baseTilt }}
                   transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                  onMouseEnter={clearLeaveTimer}
+                  onMouseLeave={handleListLeave}
                 >
+                  <button
+                    type="button"
+                    className="polaroid-close-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDismissedId(activeItem.id);
+                    }}
+                    aria-label={`Close ${activeItem.name} preview`}
+                    title="Close preview"
+                  >
+                    ✕
+                  </button>
                   <div className="polaroid-image-frame">
                     <img
                       key={activeItem.id}
